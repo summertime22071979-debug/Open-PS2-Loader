@@ -20,11 +20,11 @@ static u32 currentUID = 0;
 static config_set_t configFiles[CONFIG_INDEX_COUNT];
 static char legacyNetConfigPath[256] = "mc?:SYS-CONF/IPCONFIG.DAT";
 static const char *configFilenames[CONFIG_INDEX_COUNT] = {
-    "conf_opl.cfg",
-    "conf_last.cfg",
-    "conf_apps.cfg",
-    "conf_network.cfg",
-    "conf_game.cfg",
+    "conf_120.cfg",
+    "conf_l120.cfg",
+    "conf_a120.cfg",
+    "conf_net120.cfg",
+    "conf_g120.cfg",
 };
 
 static int strToColor(const char *string, unsigned char *color)
