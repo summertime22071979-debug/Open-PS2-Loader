@@ -783,12 +783,12 @@ static int checkLoadConfigBDM(int types)
     int is_hdd = 0;
 
     // check USB
-    bdm_result = bdmFindPartition(path, "conf_opl.cfg", 0);
+    bdm_result = bdmFindPartition(path, "conf_120.cfg", 0);
     // if not on USB, check BDM HDD
     if (bdm_result == 0) {
         // wait for up to 5 seconds for the HDD to spin up and become accessible...
         if (hddLoadModules() >= 0 && bdmHDDIsPresent(5000)) {
-            bdm_result = bdmFindPartition(path, "conf_opl.cfg", 0);
+            bdm_result = bdmFindPartition(path, "conf_120.cfg", 0);
             if (bdm_result)
                 is_hdd = 1;
         }
@@ -818,7 +818,7 @@ static int checkLoadConfigHDD(int types)
     hddLoadModules();
     hddLoadSupportModules();
 
-    snprintf(path, sizeof(path), "%sconf_opl.cfg", gHDDPrefix);
+    snprintf(path, sizeof(path), "%sconf_120.cfg", gHDDPrefix);
     value = open(path, O_RDONLY);
     if (value >= 0) {
         close(value);
@@ -1016,12 +1016,12 @@ static int trySaveConfigBDM(int types)
     int bdm_result;
 
     // check USB
-    bdm_result = bdmFindPartition(path, "conf_opl.cfg", 1);
+    bdm_result = bdmFindPartition(path, "conf_120.cfg", 1);
     // if not on USB, check BDM HDD
     if (bdm_result == 0) {
         // wait for up to 5 seconds for the HDD to spin up and become accessible...
         if (hddLoadModules() >= 0 && bdmHDDIsPresent(5000)) {
-            bdm_result = bdmFindPartition(path, "conf_opl.cfg", 1);
+            bdm_result = bdmFindPartition(path, "conf_120.cfg", 1);
         }
     }
 
