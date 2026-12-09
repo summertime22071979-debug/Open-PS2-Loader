@@ -19,7 +19,7 @@ jobs:
         docker run --rm \
           -v "$PWD:/src" \
           -w /src \
-          ps2dev/ps2dev:v1.1.0 \
+          ps2dev/ps2dev:v1.1 \
           sh -c 'apk add build-base git zip gawk && git config --global --add safe.directory /src && make --trace clean release'
 
     - name: Upload release artifact ELF
