@@ -15,7 +15,7 @@
 #include <fileXio_rpc.h> // fileXioMount("iso:", ***), fileXioUmount("iso:")
 #include <io_common.h>   // FIO_MT_RDONLY
 #include <ps2sdkapi.h>   // lseek64
-
+#include <sys/stat.h>
 /// internal linked list used to populate the list from directory listing
 struct game_list_t
 {
@@ -355,7 +355,9 @@ static int scanForISO(char *path, char type, struct game_list_t **glist)
                 game->parts = 1;
                 game->media = type;
                 game->format = format;
-                game->sizeMB = dirent->d_stat.st_size >> 20;
+                struct stat st;
+                snprintf(fullpath, sizeof(fullpath), "%s/%s", path, dirent->d_name);
+                game->sizeMB = (stat(fullpath, &st) == 0) ? (st.st_size >> 20) : 0;
 
                 count++;
             }
