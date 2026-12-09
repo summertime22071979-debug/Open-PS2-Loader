@@ -7,25 +7,20 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    container: ps2dev/ps2dev:v1.1
 
     steps:
-    - name: Install dependencies
-      run: apk add build-base git zip gawk
-
     - name: Git checkout
       uses: actions/checkout@v4
       with:
         fetch-depth: 0
 
-    - name: Check SDK tools
-      run: |
-        echo "PS2SDK=$PS2SDK"
-        find /usr/local/ps2dev -iname '*bin2s*'
-        ls -l "$PS2SDK/bin"
-
     - name: Compile OPL
-      run: make --trace clean release
+      run: |
+        docker run --rm \
+          -v "$PWD:/src" \
+          -w /src \
+          ps2dev/ps2dev:v1.1.0 \
+          sh -c 'apk add build-base git zip gawk && git config --global --add safe.directory /src && make --trace clean release'
 
     - name: Upload release artifact ELF
       uses: actions/upload-artifact@v4
