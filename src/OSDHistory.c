@@ -123,6 +123,7 @@ static u16 GetTimestamp(void)
 
 int AddHistoryRecord(const char *name)
 {
+    return 0;
     struct HistoryEntry HistoryEntries[MAX_HISTORY_ENTRIES], *NewEntry, OldHistoryEntry;
     int i, value, LeastUsedRecord, LeastUsedRecordLaunchCount, LeastUsedRecordTimestamp, NewLaunchCount, result;
     u8 BlankSlotList[MAX_HISTORY_ENTRIES];
