@@ -18,6 +18,12 @@ jobs:
       with:
         fetch-depth: 0
 
+    - name: Check SDK tools
+      run: |
+        echo "PS2SDK=$PS2SDK"
+        find /usr/local/ps2dev -iname '*bin2s*'
+        ls -l "$PS2SDK/bin"
+
     - name: Compile OPL
       run: make --trace clean release
 
